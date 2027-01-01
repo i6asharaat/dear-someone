@@ -1,0 +1,37 @@
+/* NadaPesan Stylesheet */
+:root {
+  --bg-paper: #FAF9F6;
+  --bg-card: #FFFFFF;
+  --border-stone: #EAE6DF;
+  --ink-primary: #1A1918;
+  --spotify-green: #1DB954;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+.font-editorial {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Custom scrollbar for modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 25, 24, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 25, 24, 0.28);
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NadaPesan — Unspoken Messages Through a Song</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-[#FAF9F6] text-[#1A1918] min-h-screen flex flex-col selection:bg-[#1A1918] selection:text-[#FAF9F6]">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#EAE6DF]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#1DB954] inline-block"></span>
+        <span class="font-editorial text-xl font-semibold tracking-tight text-[#1A1918]">
+          NadaPesan
+        </span>
+      </a>
+
+      <button
+        type="button"
+        onclick="openWriteModal()"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A1918] text-[#FAF9F6] text-sm font-medium hover:bg-[#1A1918]/90 active:scale-[0.99] transition cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        <span>Write a Letter</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <!-- Hero Section -->
+    <section class="max-w-2xl mb-10">
+      <p class="text-xs uppercase tracking-[0.16em] text-[#1A1918]/50 font-semibold mb-3">
+        Public Music Letters
+      </p>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-[#1A1918] leading-[1.12]">
+        Send unspoken messages, through a song.
+      </h1>
+      <p class="mt-3.5 text-sm sm:text-base text-[#1A1918]/65 leading-relaxed">
+        Write a note to someone special—anonymously or with your name—paired with a Spotify track. Every letter appears on the public board for everyone to read and listen to.
+      </p>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-[#EAE6DF]">
+      <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Filter letters">
+        <button
+          type="button"
+          data-filter="all"
+          class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1A1918] text-[#FAF9F6] border border-[#EAE6DF] transition cursor-pointer"
+        >
+          All Letters
+        </button>
+        <button
+          type="button"
+          data-filter="anonymous"
+          class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#1A1918]/70 border border-[#EAE6DF] hover:text-[#1A1918] transition cursor-pointer"
+        >
+          Anonymous
+        </button>
+        <button
+          type="button"
+          data-filter="named"
+          class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#1A1918]/70 border border-[#EAE6DF] hover:text-[#1A1918] transition cursor-pointer"
+        >
+          Named
+        </button>
+      </div>
+
+      <div class="relative w-full sm:w-72">
+        <svg
+          class="w-4 h-4 text-[#1A1918]/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search recipient, sender, or note..."
+          class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-[#EAE6DF] text-sm text-[#1A1918] placeholder:text-[#1A1918]/40 focus:outline-none focus:border-[#1A1918]/40 transition"
+        />
+      </div>
+    </section>
+
+    <!-- Letters Grid -->
+    <section id="lettersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#EAE6DF] py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#1A1918]/50">
+      <span>NadaPesan — Public Music Letters</span>
+      <span>Share a song when words aren't enough.</span>
+    </div>
+  </footer>
+
+  <!-- Write Letter Modal -->
+  <div
+    id="writeModal"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-[#1A1918]/45 backdrop-blur-xs p-4"
+    onclick="if (event.target === this) closeWriteModal()"
+  >
+    <div class="bg-[#FAF9F6] border border-[#EAE6DF] rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h2 class="font-editorial text-2xl font-semibold text-[#1A1918]">Write a Letter</h2>
+          <p class="text-xs text-[#1A1918]/55 mt-0.5">Your letter will appear on the public feed.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeWriteModal()"
+          aria-label="Close modal"
+          class="p-2 rounded-lg text-[#1A1918]/50 hover:text-[#1A1918] hover:bg-[#EAE6DF]/60 transition cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="writeForm" class="space-y-4">
+        <div>
+          <label for="toName" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1918]/70 mb-1.5">
+            To
+          </label>
+          <input
+            id="toName"
+            type="text"
+            required
+            maxlength="80"
+            placeholder="Recipient's name"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#EAE6DF] text-sm text-[#1A1918] placeholder:text-[#1A1918]/35 focus:outline-none focus:border-[#1A1918]/50"
+          />
+        </div>
+
+        <div class="flex items-center justify-between py-1">
+          <label for="isAnonymous" class="text-sm font-medium text-[#1A1918] cursor-pointer select-none">
+            Send anonymously
+          </label>
+          <input
+            id="isAnonymous"
+            type="checkbox"
+            checked
+            class="w-4 h-4 accent-[#1A1918] rounded cursor-pointer"
+          />
+        </div>
+
+        <div id="fromNameWrap" class="hidden">
+          <label for="fromName" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1918]/70 mb-1.5">
+            From
+          </label>
+          <input
+            id="fromName"
+            type="text"
+            maxlength="80"
+            placeholder="Your name"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#EAE6DF] text-sm text-[#1A1918] placeholder:text-[#1A1918]/35 focus:outline-none focus:border-[#1A1918]/50"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="messageInput" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1918]/70">
+              Message
+            </label>
+            <span id="charCount" class="text-xs text-[#1A1918]/45">0/400</span>
+          </div>
+          <textarea
+            id="messageInput"
+            rows="4"
+            required
+            maxlength="400"
+            placeholder="Write what you've been holding back..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#EAE6DF] text-sm text-[#1A1918] placeholder:text-[#1A1918]/35 focus:outline-none focus:border-[#1A1918]/50 resize-none"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="spotifyUrl" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1918]/70 mb-1.5">
+            Spotify Track Link
+          </label>
+          <input
+            id="spotifyUrl"
+            type="url"
+            required
+            placeholder="https://open.spotify.com/track/..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#EAE6DF] text-sm text-[#1A1918] placeholder:text-[#1A1918]/35 focus:outline-none focus:border-[#1A1918]/50"
+          />
+          <div id="spotifyPreview" class="mt-3"></div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="closeWriteModal()"
+            class="px-4 py-2.5 rounded-xl border border-[#EAE6DF] bg-white text-sm font-medium text-[#1A1918]/75 hover:text-[#1A1918] transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-[#1A1918] text-[#FAF9F6] text-sm font-medium hover:bg-[#1A1918]/90 transition cursor-pointer"
+          >
+            Send Letter
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Letter Reader Modal -->
+  <div
+    id="readerModal"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-[#1A1918]/45 backdrop-blur-xs p-4"
+    onclick="if (event.target === this) closeReaderModal()"
+  >
+    <div class="bg-[#FAF9F6] border border-[#EAE6DF] rounded-2xl w-full max-w-xl p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-[#1A1918]/45 font-semibold mb-1">
+            Letter
+          </p>
+          <h2 id="readerTo" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1A1918]"></h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeReaderModal()"
+          aria-label="Close letter"
+          class="p-2 rounded-lg text-[#1A1918]/50 hover:text-[#1A1918] hover:bg-[#EAE6DF]/60 transition cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Letter Body: message left-aligned, sender signature below on the right -->
+      <div class="bg-white border border-[#EAE6DF] rounded-2xl p-5 sm:p-6 mb-6">
+        <p id="readerMessage" class="text-left text-sm sm:text-base leading-relaxed text-[#1A1918]/90 whitespace-pre-line"></p>
+        <p id="readerFrom" class="mt-5 text-right font-editorial italic text-sm sm:text-base text-[#1A1918]/75"></p>
+      </div>
+
+      <!-- Spotify Player -->
+      <div id="readerSpotify"></div>
+
+      <!-- Footer bar below Spotify: Link icon on LEFT, Timestamp on RIGHT -->
+      <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#EAE6DF]">
+        <button
+          id="readerCopyBtn"
+          type="button"
+          title="Copy letter link"
+          class="p-1.5 -ml-1.5 rounded-lg text-[#1A1918]/55 hover:text-[#1A1918] hover:bg-[#EAE6DF]/60 transition cursor-pointer"
+        ></button>
+        <span id="readerTime" class="text-xs text-[#1A1918]/50"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
