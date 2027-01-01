@@ -3,8 +3,8 @@
 // Ganti dua nilai ini dengan punya kamu:
 // Supabase > Project Settings > API
 // ============================================================
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+const SUPABASE_URL = 'https://efhetetacidslxeapzev.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmaGV0ZXRhY2lkc2x4ZWFwemV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NzQ1NzgsImV4cCI6MjExNDM1MDU3OH0.qv1qR_GdX9k0HsqgQd9hQ-U3hHLm2WjRY3qPpeD0CTc';
 
 // Jangan beri nama variabel "supabase", karena itu nama global dari library-nya.
 // Kalau bentrok, seluruh script mati dan website tidak berfungsi.
@@ -35,7 +35,7 @@ function mapRow(row) {
 
 async function fetchLetters() {
   const { data, error } = await db
-    .from('letters')
+    .from('dearsomeones')
     .select('*')
     .order('created_at', { ascending: false });
 
