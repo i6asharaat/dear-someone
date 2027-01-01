@@ -3,8 +3,8 @@
 // Ganti dua nilai ini dengan punya kamu:
 // Supabase > Project Settings > API
 // ============================================================
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+const SUPABASE_URL = 'https://kdblpkxxsrxfstkhfeiy.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkYmxwa3h4c3J4ZnN0a2hmZWl5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3ODAwMDksImV4cCI6MjExNDM1NjAwOX0._ThYNj4bQ96JbVb68HkR85jVs2z-PgJgScMG-Uc7kPU';
 
 // Jangan beri nama variabel "supabase", karena itu nama global dari library-nya.
 // Kalau bentrok, seluruh script mati dan website tidak berfungsi.
