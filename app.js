@@ -49,7 +49,7 @@ async function fetchLetters() {
 
 async function insertLetter({ to, from, isAnonymous, message, spotifyUrl }) {
   const { data, error } = await db
-    .from('letters')
+    .from('dearsomeones')
     .insert({
       to_name: to,
       from_name: from,
